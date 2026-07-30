@@ -163,7 +163,10 @@ export async function fetchWeather(location: GeoLocation): Promise<WeatherBundle
     windDirection: Number(data.current.wind_direction_10m),
     cloudCover: Number(data.current.cloud_cover),
     pressure: Number(data.current.pressure_msl ?? data.current.surface_pressure),
-    visibility: Number(data.current.visibility ?? 0) / 1000,
+    // Open-Meteo exposes visibility hourly only; metres, as the UI expects.
+    visibility: Number(
+      data.current.visibility ?? data.hourly.visibility?.[startIdx] ?? 0,
+    ),
     uvIndex: daily[0]?.uvMax ?? 0,
     precipitation: Number(data.current.precipitation),
     rainProbability: hourly[0]?.rainProbability ?? daily[0]?.rainProbability ?? 0,
