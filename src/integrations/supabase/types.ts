@@ -14,7 +14,168 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      alert_history: {
+        Row: {
+          city: string | null
+          created_at: string
+          crop_type: string | null
+          id: string
+          reason: string | null
+          recommendation: string | null
+          risk_level: string
+          risk_score: number
+          user_id: string
+          weather_type: string
+        }
+        Insert: {
+          city?: string | null
+          created_at?: string
+          crop_type?: string | null
+          id?: string
+          reason?: string | null
+          recommendation?: string | null
+          risk_level: string
+          risk_score: number
+          user_id: string
+          weather_type: string
+        }
+        Update: {
+          city?: string | null
+          created_at?: string
+          crop_type?: string | null
+          id?: string
+          reason?: string | null
+          recommendation?: string | null
+          risk_level?: string
+          risk_score?: number
+          user_id?: string
+          weather_type?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          alerts_enabled: boolean
+          city: string | null
+          country: string | null
+          created_at: string
+          crop_type: string
+          email: string | null
+          full_name: string | null
+          id: string
+          latitude: number | null
+          longitude: number | null
+          theme: string
+          units: string
+          updated_at: string
+        }
+        Insert: {
+          alerts_enabled?: boolean
+          city?: string | null
+          country?: string | null
+          created_at?: string
+          crop_type?: string
+          email?: string | null
+          full_name?: string | null
+          id: string
+          latitude?: number | null
+          longitude?: number | null
+          theme?: string
+          units?: string
+          updated_at?: string
+        }
+        Update: {
+          alerts_enabled?: boolean
+          city?: string | null
+          country?: string | null
+          created_at?: string
+          crop_type?: string
+          email?: string | null
+          full_name?: string | null
+          id?: string
+          latitude?: number | null
+          longitude?: number | null
+          theme?: string
+          units?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      saved_locations: {
+        Row: {
+          city: string
+          country: string | null
+          created_at: string
+          crop_type: string | null
+          id: string
+          is_primary: boolean
+          label: string | null
+          latitude: number
+          longitude: number
+          user_id: string
+        }
+        Insert: {
+          city: string
+          country?: string | null
+          created_at?: string
+          crop_type?: string | null
+          id?: string
+          is_primary?: boolean
+          label?: string | null
+          latitude: number
+          longitude: number
+          user_id: string
+        }
+        Update: {
+          city?: string
+          country?: string | null
+          created_at?: string
+          crop_type?: string | null
+          id?: string
+          is_primary?: boolean
+          label?: string | null
+          latitude?: number
+          longitude?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      weather_history: {
+        Row: {
+          city: string | null
+          condition: string | null
+          created_at: string
+          humidity: number | null
+          id: string
+          rain_probability: number | null
+          temperature: number | null
+          user_id: string
+          wind_speed: number | null
+        }
+        Insert: {
+          city?: string | null
+          condition?: string | null
+          created_at?: string
+          humidity?: number | null
+          id?: string
+          rain_probability?: number | null
+          temperature?: number | null
+          user_id: string
+          wind_speed?: number | null
+        }
+        Update: {
+          city?: string | null
+          condition?: string | null
+          created_at?: string
+          humidity?: number | null
+          id?: string
+          rain_probability?: number | null
+          temperature?: number | null
+          user_id?: string
+          wind_speed?: number | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
