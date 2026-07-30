@@ -22,7 +22,7 @@ import { LoadingSkeleton } from "@/components/LoadingSkeleton";
 import { ErrorState } from "@/components/ErrorState";
 import { useWeather } from "@/hooks/useWeather";
 import { useWeatherStore } from "@/store/useWeatherStore";
-import { themeClassFor } from "@/utils/weatherCodes";
+import { weatherThemeClass } from "@/utils/weatherCodes";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -57,7 +57,7 @@ function Dashboard() {
       )}
 
       {data && derived && (
-        <div className={`space-y-6 ${themeClassFor(data.current.kind, data.current.isDay)}`}>
+        <div className={`space-y-6 ${weatherThemeClass(data.current.kind, data.current.isDay)}`}>
           <WeatherHero data={data} />
 
           <AlertCard risk={derived.risk} topRecommendation={derived.recommendations[0]} />
