@@ -12,21 +12,6 @@ import { CROPS } from "@/algorithms/recommendationEngine";
 import type { CropKey } from "@/algorithms/recommendationEngine";
 
 export const Route = createFileRoute("/profile")({
-  head: () => ({
-    meta: [
-      { title: "Your Farm Profile — AgriWeather Alert" },
-      {
-        name: "description",
-        content:
-          "Manage your saved farm locations, default crop and alert preferences in AgriWeather Alert.",
-      },
-      { property: "og:title", content: "Your Farm Profile — AgriWeather Alert" },
-      {
-        property: "og:description",
-        content: "Manage saved farm locations, default crop and alert preferences.",
-      },
-    ],
-  }),
   component: ProfilePage,
 });
 

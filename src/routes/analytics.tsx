@@ -25,21 +25,6 @@ import { calculateRiskScore } from "@/algorithms/riskScore";
 import { weatherThemeClass } from "@/utils/weatherCodes";
 
 export const Route = createFileRoute("/analytics")({
-  head: () => ({
-    meta: [
-      { title: "Farm Weather Analytics — AgriWeather Alert" },
-      {
-        name: "description",
-        content:
-          "Growing degree days, rainfall totals and daily risk trends analysed across the week for smarter field planning.",
-      },
-      { property: "og:title", content: "Farm Weather Analytics — AgriWeather Alert" },
-      {
-        property: "og:description",
-        content: "Growing degree days, rainfall totals and daily risk trends for your farm.",
-      },
-    ],
-  }),
   component: AnalyticsPage,
 });
 

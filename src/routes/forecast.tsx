@@ -12,21 +12,6 @@ import { useWeather } from "@/hooks/useWeather";
 import { weatherThemeClass } from "@/utils/weatherCodes";
 
 export const Route = createFileRoute("/forecast")({
-  head: () => ({
-    meta: [
-      { title: "7-Day Farm Forecast — AgriWeather Alert" },
-      {
-        name: "description",
-        content:
-          "Hourly and 7-day weather forecast with rainfall probability and temperature trends for your farm location.",
-      },
-      { property: "og:title", content: "7-Day Farm Forecast — AgriWeather Alert" },
-      {
-        property: "og:description",
-        content: "Hourly and 7-day forecast with rainfall probability and temperature trends.",
-      },
-    ],
-  }),
   component: ForecastPage,
 });
 

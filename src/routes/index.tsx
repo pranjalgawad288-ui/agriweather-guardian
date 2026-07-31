@@ -25,22 +25,6 @@ import { useWeatherStore } from "@/store/useWeatherStore";
 import { weatherThemeClass } from "@/utils/weatherCodes";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "AgriWeather Alert — Farm Weather Risk Dashboard" },
-      {
-        name: "description",
-        content:
-          "Live weather, smart risk scoring and crop-specific actions for farmers and gardeners. Know before the weather hits your field.",
-      },
-      { property: "og:title", content: "AgriWeather Alert — Farm Weather Risk Dashboard" },
-      {
-        property: "og:description",
-        content:
-          "Live weather, smart risk scoring and crop-specific actions for farmers and gardeners.",
-      },
-    ],
-  }),
   component: Dashboard,
 });
 

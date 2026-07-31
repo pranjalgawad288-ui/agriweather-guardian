@@ -9,21 +9,6 @@ export const Route = createFileRoute("/auth")({
   validateSearch: (s: Record<string, unknown>) => ({
     redirect: typeof s.redirect === "string" && s.redirect.startsWith("/") ? s.redirect : undefined,
   }),
-  head: () => ({
-    meta: [
-      { title: "Sign in — AgriWeather Alert" },
-      {
-        name: "description",
-        content:
-          "Sign in to AgriWeather Alert to save farm locations, crop preferences and your weather alert history.",
-      },
-      { property: "og:title", content: "Sign in — AgriWeather Alert" },
-      {
-        property: "og:description",
-        content: "Save farm locations, crops and alert history with an AgriWeather account.",
-      },
-    ],
-  }),
   component: AuthPage,
 });
 
@@ -39,6 +24,7 @@ function AuthPage() {
   const target = redirect ?? "/profile";
 
   useEffect(() => {
+    document.title = "Sign in — AgriWeather Alert";
     supabase.auth.getSession().then(({ data }) => {
       if (data.session) navigate({ to: target, replace: true });
     });
