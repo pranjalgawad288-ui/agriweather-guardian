@@ -1,10 +1,5 @@
 # AgriWeather Guardian
 
-Since you're using Lovable, don't give it a short prompt. Give it a Product Manager + Senior UI/UX Designer + Senior React Developer level prompt. The better the prompt, the better the generated app.
-
-Here's a prompt you can paste directly into Lovable.
-
-Lovable Master Prompt
 
 Project Overview
 
